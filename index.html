@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Emirkan'a Doğum Günü Sürprizi 🎉</title>
+  <meta property="og:title" content="Emirkan'a Doğum Günü Sürprizi 🎉" />
+  <meta property="og:description" content="Kutuyu aç, parlaklığı kıs, mesajları keşfet! 💖" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root{
+      --bg1:#0f1025;--bg2:#1a1c3a;--text:#f7f7fb;--accent:#ff72d2;--muted:#c6c7d1;
+    }
+    body{margin:0;display:grid;place-items:center;height:100%;background:radial-gradient(circle at 20% 0%,#2a2257,#0f1025 30%,#1a1c3a);color:var(--text);font-family:sans-serif;overflow:hidden}
+    .card{width:min(92vw,760px);min-height:320px;border-radius:28px;backdrop-filter:blur(10px);background:linear-gradient(180deg,#ffffff22,#ffffff08);border:1px solid #ffffff2a;box-shadow:0 30px 80px #0006;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:28px;text-align:center;z-index:1}
+    h1{margin:0;font-size:clamp(26px,5vw,36px);font-weight:800}
+    p{margin:0;font-size:clamp(16px,2.5vw,18px);color:var(--muted)}
+    .btn{border:none;border-radius:14px;padding:14px 20px;font-size:18px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#ffb7f0,#ff72d2 40%,#8a7dff);color:#1a1333;box-shadow:0 8px 24px #ff72d266}
+    .ghost-btn{background:#ffffff10;color:#fff;border:1px solid #ffffff2a}
+    .gift{display:grid;place-items:center;width:140px;height:140px;border-radius:26px;border:1px solid #ffffff30;background:#ffffff12;font-size:64px;animation:float 3s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+    canvas{position:fixed;inset:0;pointer-events:none}
+    .preview{max-width:min(92vw,640px);max-height:60vh;border-radius:16px;box-shadow:0 10px 30px #0006}
+
+    /* Parlaklık kısma GIF animasyonu */
+    .brightness{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:10px}
+    .bar{width:220px;height:10px;border-radius:999px;background:#ffffff2a;overflow:hidden}
+    .fill{height:100%;width:100%;background:linear-gradient(90deg,#ffd166,#ff72d2);animation:dim 2.3s ease-in-out infinite}
+    @keyframes dim{0%{width:100%}50%{width:35%}100%{width:100%}}
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <div class="card" id="card">
+    <div id="content"></div>
+    <div id="actions"></div>
+  </div>
+  <script>
+    const content=document.getElementById('content');
+    const actions=document.getElementById('actions');
+    let step=0;
+    function setStep(i){
+      step=i; actions.innerHTML='';
+      if(i===0){
+        content.innerHTML=`<div class='gift'>🎁</div><p>Kutuyu açmak için tıkla!</p>`;
+        content.querySelector('.gift').onclick=()=>{burstConfetti();setTimeout(()=>setStep(1),200)};
+      }
+      if(i===1){
+        content.innerHTML=`<h1>o kelini lütfen biraz çeker misin, parlama yapıyor 😜</h1><p>Ekran parlaklığını biraz kıs lütfen 😊</p><div class='brightness'><div class='bar'><div class='fill'></div></div></div>`;
+        const b=makeBtn('Kıstıysan devam et',()=>setStep(2));actions.appendChild(b);
+      }
+      if(i===2){
+        content.innerHTML=`<h1>kardeşim seni iyi ki tanımışım,<br>ömür boyu mutlu ol;<br>her zaman yanındayım.<br>Seni çok seven aslan bir kardeşin var.</h1>`;
+        const b=makeBtn('Devam',()=>setStep(3));actions.appendChild(b);
+      }
+      if(i===3){
+        const link='https://share.google/npmdZaL4prGYAtVYx';
+        content.innerHTML=`<p>Bu adreste: <a href='${link}' target='_blank'>${link}</a></p><h1>burada seni daha çok sevdim,<br>iyi ki ev arkadaşım da olmuşsun 💛</h1>`;
+        const b=makeBtn('Devam',()=>setStep(4));actions.appendChild(b);
+      }
+      if(i===4){
+        content.innerHTML=`<h1>Son olarak...</h1><img class='preview' src='https://drive.google.com/uc?export=view&id=18lY6URpAfj2M0WvHE_yW9hr1fvcd8w8-' alt='Fotoğraf'/>`;
+        burstConfetti(2);
+        const b=makeBtn('Başa dön',()=>setStep(0));b.classList.add('ghost-btn');actions.appendChild(b);
+      }
+    }
+    function makeBtn(txt,onClick){const b=document.createElement('button');b.className='btn';b.textContent=txt;b.onclick=onClick;return b;}
+    const c=document.getElementById('confetti');const ctx=c.getContext('2d');function resize(){c.width=innerWidth;c.height=innerHeight}addEventListener('resize',resize);resize();const COLORS=['#ff72d2','#8a7dff','#6be4ff','#ffd166','#06d6a0','#ef476f'];
+    function burstConfetti(mult=1){const particles=[];const N=Math.floor(150*mult);for(let i=0;i<N;i++){particles.push({x:c.width/2+(Math.random()*120-60),y:c.height/2-40,vx:(Math.random()-.5)*8,vy:-(Math.random()*7+3),g:.18+Math.random()*.12,s:Math.random()*8+4,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.4,alpha:1,color:COLORS[(Math.random()*COLORS.length)|0],shape:Math.random()<.5?'rect':'circle'})}const start=performance.now();function frame(t){const dt=(t-(frame.lt||t))/16;frame.lt=t;ctx.clearRect(0,0,c.width,c.height);particles.forEach(p=>{p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;p.alpha-=.008*dt;ctx.globalAlpha=Math.max(p.alpha,0);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.color;if(p.shape==='rect'){ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s/2)}else{ctx.beginPath();ctx.arc(0,0,p.s/2,0,Math.PI*2);ctx.fill()}ctx.restore()});ctx.globalAlpha=1;for(let i=particles.length-1;i>=0;i--){if(particles[i].alpha<=0||particles[i].y>c.height+60){particles.splice(i,1)}}if(particles.length>0&&performance.now()-start<3500){requestAnimationFrame(frame)}else{ctx.clearRect(0,0,c.width,c.height)}}requestAnimationFrame(frame)}
+    setStep(0);
+  </script>
+</body>
+</html>
